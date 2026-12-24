@@ -1,0 +1,17 @@
+{
+  "chip_name": "example-mixed-signal-chip",
+  "must": {
+    "W_analog": {
+      "area_um2_max": 20000,
+      "idd_ua_max": 30,
+      "min_margin_uv": 1000
+    },
+    "W_digital": {
+      "area_um2_max": 24000,
+      "idd_ua_max": 15
+    }
+  },
+  "objective": "Minimize total supply current while maintaining >=10% physical area margin",
+  "pdk": "REPLACE_WITH_TARGET_PDK",
+  "schema": "prism.chip-contract/v1"
+}

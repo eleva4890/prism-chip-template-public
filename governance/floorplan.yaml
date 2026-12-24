@@ -1,0 +1,4 @@
+die_um: [200, 300]
+regions_um:
+  W_analog: [0, 0, 200, 160]
+  W_digital: [0, 160, 200, 300]

@@ -1,0 +1,13 @@
+name: Chip governance
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    uses: eleva4890/prism/.github/workflows/prism-gate.yml@9f731959792eedee572c052301c1f222b8196f7f
+    secrets:
+      PRISM_ENGINE_TOKEN: ${{ secrets.PRISM_ENGINE_TOKEN }}

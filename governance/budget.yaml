@@ -1,0 +1,16 @@
+epoch: 1
+total:
+  area_um2: 60000
+  idd_ua: 50
+allocations:
+  W_analog:
+    area_um2: 20000
+    idd_ua: 30
+  W_digital:
+    area_um2: 24000
+    idd_ua: 15
+eco:
+  allowed_pairs:
+    - [W_analog, W_digital]
+  max_transfers_per_pair: 2
+eco_history: []
