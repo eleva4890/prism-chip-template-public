@@ -1,3 +1,4 @@
 # PRISM workflow entrypoints
 
-Use the registered PRISM workflows only. Pi integration is not active in M1.
+Check prism doctor --strict before launch.
+Use the registered PRISM workflows only; do not bypass HG1 or HG2.

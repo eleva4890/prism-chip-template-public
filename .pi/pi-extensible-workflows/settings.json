@@ -1,1 +1,1 @@
-{}
+{"concurrency":2,"modelAliases":{"prism-architect":"google-ai-ultra/gemini-3.1-pro:high","prism-builder":"google-ai-ultra/gemini-3.1-pro:medium","prism-reviewer":"anthropic/claude-opus-4-6:high"},"worktreeSetup":[]}

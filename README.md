@@ -16,11 +16,12 @@ A chip-agnostic starter template for developing any Mixed-Signal IC under the [P
 ## Quick Start
 
 1. Create a new chip repository from this template.
-2. Customize `governance/` (DAG, physical budget & reserve, Must/Objective contracts, `plan.json` compute budget, abort policy, and Bayesian `regret_policy`).
-3. Connect your target PDK / EDA toolchain (SKY130A, IHP SG13G2, GF180MCU, etc.) inside `verify/run_feasibility.py`, `verify/run_l1.py`, and `verify/run_work.py`.
-4. Run the Pre-HG1 pipeline (`prism interview-check` → `prism ralplan-evidence` → cross-vendor Critic → `prism hg1-dossier`) to verify physical feasibility (`>= 15%` reserve), Walking Skeleton E2E plumbing, and anti-loophole testbench locks, then approve HG1 via `trustful` device key or `Strict` YubiKey WebAuthn signature.
-5. Run parallel Work waves with Merkle Early Cutoff, external Trial Ledger tracking, and automatic Meso Level-1 slack transfer proposals:
+2. Check your authenticated Pi models (`pi --offline --list-models`), update `models` in `prism.json` (cross-vendor Reviewer required; do not assume placeholder names exist in your account), replace `ci_sha` with your pinned 40-char `PRISM_CI_SHA` from `eleva4890/prism-ic`, and run `prism sync --root .` to generate `.pi/pi-extensible-workflows/settings.json` (`modelAliases`), `workflows/*.js`, and a pinned `.github/workflows/prism-ci.yml`.
+3. Customize `governance/` (DAG, physical budget & reserve, Must/Objective contracts, `plan.json` compute budget, abort policy, and Bayesian `regret_policy`).
+4. Connect your target PDK / EDA toolchain (SKY130A, IHP SG13G2, GF180MCU, etc.) inside `verify/run_feasibility.py`, `verify/run_l1.py`, and `verify/run_work.py` (keep checks fail-closed; never default missing DRC/LVS/functional fields to `True`).
+5. Run the Pre-HG1 pipeline (`prism interview-check` → `prism ralplan-evidence` → cross-vendor Critic / Pi `workflows/pre-hg1.js` → `prism hg1-dossier`) to verify physical feasibility (`>= 15%` reserve), Walking Skeleton E2E plumbing, and anti-loophole testbench locks, then approve HG1 via `trustful` device key or `Strict` YubiKey WebAuthn signature.
+6. Run parallel Work waves with Merkle Early Cutoff, external Trial Ledger tracking, and automatic Meso Level-1 slack transfer proposals:
    ```bash
    prism oracle-dag --root . --frozen <HG1_SHA> --receipts-in ../receipts.json --receipts-out ../receipts.json --trial-ledger ../trials.jsonl --json
    ```
-6. Generate the 3-layer HG2 Evidence Graph, Bayesian Regret Analysis, and cognitive TRR decision sheet (`prism hg2-dossier`) for final sovereign hardware sign-off.
+7. Generate the 3-layer HG2 Evidence Graph, Bayesian Regret Analysis, and cognitive TRR decision sheet (`prism hg2-dossier`) for final sovereign hardware sign-off.

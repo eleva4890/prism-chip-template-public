@@ -1,6 +1,6 @@
 {
-  "ci_sha": "REPLACE_WITH_PINNED_PRISM_WORKFLOW_COMMIT_SHA",
-  "mode": "undine",
+  "ci_sha": "6e079b7120a90a851bf357ac6618977f4f019479",
+  "mode": "chip",
   "models": {
     "prism-architect": "google-ai-ultra/gemini-3.1-pro:high",
     "prism-builder": "google-ai-ultra/gemini-3.1-pro:medium",

@@ -16,11 +16,12 @@ PRISM 本体（[prism-ic](https://github.com/eleva4890/prism-ic)）のコード�
 ## クイックスタート
 
 1. 本テンプレートから新しいチップリポジトリを作成する。
-2. `governance/`（DAG・物理予算と予備枠・契約・`plan.json` の計算資源上限と `regret_policy`）をチップ仕様に合わせて編集する。
-3. `verify/run_feasibility.py`、`verify/run_l1.py`、`verify/run_work.py` に、対象 PDK / EDA ツール（SKY130A、IHP SG13G2、GF180MCU 等）の事前成立性試算と測定処理を接続する。
-4. Pre-HG1 パイプライン（`prism interview-check` → `prism ralplan-evidence` → 異ベンダー Critic 監査 → `prism hg1-dossier`）を実行し、物理バジェット余白（`>= 15%`）・Walking Skeleton 貫通・テストベンチ抜け穴ロックを確認したうえで HG1 を署名承認（`trustful` 端末鍵または `Strict` YubiKey WebAuthn）する。
-5. `workspace/cells/<WorkID>/` 内で並列 Work ウェーブ実行（Merkle Early Cutoff・外部 Trial Ledger 記録・Meso Level-1 余剰移譲の自動提案付き）を回す：
+2. `pi --offline --list-models` で手元環境の認証済みモデルを確認し、`prism.json` の `models`（異ベンダー Reviewer 必須。仮のモデル名がある前提にしない）と `ci_sha`（`eleva4890/prism-ic` の 40 桁固定 SHA）を更新したうえで、`prism sync --root .` を実行し、`.pi/pi-extensible-workflows/settings.json`（`modelAliases`）・`workflows/*.js`・SHA 固定版 `.github/workflows/prism-ci.yml` を生成する。
+3. `governance/`（DAG・物理予算と予備枠・契約・`plan.json` の計算資源上限と `regret_policy`）をチップ仕様に合わせて編集する。
+4. `verify/run_feasibility.py`、`verify/run_l1.py`、`verify/run_work.py` に、対象 PDK / EDA ツール（SKY130A、IHP SG13G2、GF180MCU 等）の事前成立性試算と測定処理を接続する（DRC/LVS/機能検査が未記載のときは fail-closed で失敗させる）。
+5. Pre-HG1 パイプライン（`prism interview-check` → `prism ralplan-evidence` → 異ベンダー Critic 監査／Pi `workflows/pre-hg1.js` → `prism hg1-dossier`）を実行し、物理バジェット余白（`>= 15%`）・Walking Skeleton 貫通・テストベンチ抜け穴ロックを確認したうえで HG1 を署名承認（`trustful` 端末鍵または `Strict` YubiKey WebAuthn）する。
+6. `workspace/cells/<WorkID>/` 内で並列 Work ウェーブ実行（Merkle Early Cutoff・外部 Trial Ledger 記録・Meso Level-1 余剰移譲の自動提案付き）を回す：
    ```bash
    prism oracle-dag --root . --frozen <HG1_SHA> --receipts-in ../receipts.json --receipts-out ../receipts.json --trial-ledger ../trials.jsonl --json
    ```
-6. 3 層 HG2 Evidence Graph・ベイズ期待後悔分析・認知 TRR レビュー資料（`prism hg2-dossier`）を生成し、最終ハードウェア署名裁定を行う。
+7. 3 層 HG2 Evidence Graph・ベイズ期待後悔分析・認知 TRR レビュー資料（`prism hg2-dossier`）を生成し、最終ハードウェア署名裁定を行う。

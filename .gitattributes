@@ -1,8 +1,1 @@
-* text=auto
-AGENTS.md text eol=lf
-SKILL.md text eol=lf
-workflows/*.js text eol=lf
-.pi/pi-extensible-workflows/settings.json text eol=lf
-governance/** text eol=lf
-workspace/prism-rc/** text eol=lf
-.github/workflows/*.yml text eol=lf
+* text=auto eol=lf
