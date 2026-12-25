@@ -4,9 +4,10 @@ This repository follows the **PRISM v1 Chip Template** structure. Put chip-speci
 
 ## Strict Phase Boundaries
 
-1. **Before HG1 Freeze (Pre-HG1)**:
-   - Humans and the Architect may edit `prism.json`, `governance/{dag.yaml, contract.json, budget.yaml, floorplan.yaml, plan.json}`, and `verify/{run_l1.py, run_work.py, ...}`.
-   - Run `verify/run_l1.py` (`prism.l1-measurement/v1`) and verify `blockers: []` before requesting HG1 sign-off.
+1. **Before HG1 Freeze (Pre-HG1 — `prism-interview` & `prism-ralplan`)**:
+   - Follow `.agents/skills/prism-pre-hg1/SKILL.md`: run Stage 1 (`prism interview-check`, ambiguity `<= 15%`) and Stage 2 (`prism ralplan-evidence` + cross-vendor Critic + `prism ralplan-check`) before requesting HG1 sign-off.
+   - Humans and the Architect may edit `prism.json`, `governance/{dag.yaml, contract.json, budget.yaml, floorplan.yaml, plan.json}`, and `verify/{run_feasibility.py, run_l1.py, run_work.py, ...}`.
+   - Compile the SSOT-verified PDR review bundle (`prism hg1-dossier`) and verify `freeze_allowed: true` (`>= 15%` physical budget reserve, `blockers: []`, 1-byte `write_scope` tamper lock, and executable Pre-Mortem bindings) before requesting HG1 sign-off.
 2. **After HG1 Freeze (Work Exploration — Micro & Meso Loops)**:
    - `governance/` and `verify/` are **cryptographically frozen**. Any 1-byte modification outside a Work's declared `write_scope` (`workspace/cells/<WorkID>/...`) is rejected fail-closed by PRISM's `oracle_runner`.
    - Builders must edit **only** their assigned `workspace/cells/<WorkID>/` files.
