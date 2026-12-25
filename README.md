@@ -2,19 +2,24 @@
 
 English | [日本語](README.ja.md)
 
-A chip-agnostic starter template for developing any Mixed-Signal IC under the [PRISM](https://github.com/eleva4890/prism) governance engine without modifying PRISM core.
+A chip-agnostic starter template for developing any Mixed-Signal IC under the [PRISM](https://github.com/eleva4890/prism-ic) governance engine without modifying PRISM core.
 
 ## Directory Layout
 
-- `prism.json` — Cross-vendor model roles (`prism-architect`, `prism-builder`, `prism-reviewer`) and pinned PRISM CI SHA.
-- `governance/` — Frozen contracts and plans (`dag.yaml`, `contract.json`, `budget.yaml`, `floorplan.yaml`, `plan.json`).
-- `verify/` — Chip-specific verification oracles (`run_l1.py`, `run_work.py`, testbenches). Frozen at HG1 and executed read-only by PRISM.
+- `prism.json` — Cross-vendor model roles (`prism-architect`, `prism-builder`, `prism-reviewer`) and pinned PRISM CI reference.
+- `governance/` — HG1-frozen contracts and plans (`dag.yaml`, `contract.json`, `budget.yaml` with `reserve` & `eco.allowed_pairs`, `floorplan.yaml`, `plan.json` with `regret_policy`).
+- `verify/` — Chip-specific verification oracles (`run_l1.py`, `run_work.py`, testbenches). Frozen at HG1 and executed read-only (`0o400`/`0o500`) by PRISM.
 - `workspace/cells/<WorkID>/` — Design Under Test (DUT); the **only** `write_scope` writable by Builder agents after HG1 Freeze.
+- `.github/workflows/prism-ci.yml` — Reusable GitHub Actions caller invoking `eleva4890/prism-ic/.github/workflows/prism-chip-gate.yml` on every pull request.
 
 ## Quick Start
 
 1. Create a new chip repository from this template.
-2. Customize `governance/` (DAG, physical budget, Must/Objective contracts, `plan.json` compute budget & abort policy).
+2. Customize `governance/` (DAG, physical budget & reserve, Must/Objective contracts, `plan.json` compute budget, abort policy, and Bayesian `regret_policy`).
 3. Connect your target PDK / EDA toolchain (SKY130A, IHP SG13G2, GF180MCU, etc.) inside `verify/run_l1.py` and `verify/run_work.py`.
-4. Commit your Pre-HG1 baseline, run PRISM L1 Walking Skeleton & HG1 Dossier, and approve HG1 (`prism hg1-trustful` or `prism hg1-yubikey`).
-5. Run Work exploration strictly within `workspace/cells/<WorkID>/` and sign off Tapeout via the 3-layer HG2 Dossier.
+4. Commit your Pre-HG1 baseline, verify the Walking Skeleton (`prism oracle-l1 --root . --json`), and approve HG1 via `trustful` device key or `Strict` YubiKey WebAuthn signature.
+5. Run parallel Work waves with Merkle Early Cutoff, external Trial Ledger tracking, and automatic Meso Level-1 slack transfer proposals:
+   ```bash
+   prism oracle-dag --root . --frozen <HG1_SHA> --receipts-in ../receipts.json --receipts-out ../receipts.json --trial-ledger ../trials.jsonl --json
+   ```
+6. Generate the 3-layer HG2 Evidence Graph, Bayesian Regret Analysis, and cognitive TRR decision sheet (`prism hg2-dossier`) for final sovereign hardware sign-off.

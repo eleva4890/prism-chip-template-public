@@ -35,6 +35,13 @@
     "work_nodes": ["W_analog", "W_digital"]
   },
   "epoch": 1,
+  "regret_policy": {
+    "failure_cost_usd_cents": 1000000,
+    "max_defect_risk_ppm": 5000,
+    "min_net_evi_usd_cents": 25,
+    "stale_reverify_cost_usd_cents": 150,
+    "target_gap_cost_usd_cents": 10000
+  },
   "schema": "prism.development-plan/v1",
   "subagent_tasks": {
     "W_analog": {

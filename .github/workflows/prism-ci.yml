@@ -1,0 +1,8 @@
+name: PRISM chip governance
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  prism-chip-gate:
+    uses: eleva4890/prism-ic/.github/workflows/prism-chip-gate.yml@main

@@ -2,6 +2,9 @@ epoch: 1
 total:
   area_um2: 60000
   idd_ua: 50
+reserve:
+  area_um2: 6000
+  idd_ua: 5
 allocations:
   W_analog:
     area_um2: 20000
@@ -9,6 +12,13 @@ allocations:
   W_digital:
     area_um2: 24000
     idd_ua: 15
+estimates:
+  W_analog:
+    area_um2: 18000
+    idd_ua: 26
+  W_digital:
+    area_um2: 16000
+    idd_ua: 10
 eco:
   allowed_pairs:
     - [W_analog, W_digital]
