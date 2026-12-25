@@ -18,7 +18,9 @@ PRISM 本体（[prism-ic](https://github.com/eleva4890/prism-ic)）のコード�
 1. 本テンプレートから新しいチップリポジトリを作成する。
 2. `pi --offline --list-models` で手元環境の認証済みモデルを確認し、`prism.json` の `models`（異ベンダー Reviewer 必須。仮のモデル名がある前提にしない）と `ci_sha`（`eleva4890/prism-ic` の 40 桁固定 SHA）を更新したうえで、`prism sync --root .` を実行し、`.pi/pi-extensible-workflows/settings.json`（`modelAliases`）・`workflows/*.js`・SHA 固定版 `.github/workflows/prism-ci.yml` を生成する。
 3. `governance/`（DAG・物理予算と予備枠・契約・`plan.json` の計算資源上限と `regret_policy`）をチップ仕様に合わせて編集する。
+   - *固定シャトル枠・カスタム予備基準*：CLI／ワークフロー引数（`--min-reserve-permille`）は 15% 以上の厳格化のみ許可され、15% 未満への引き下げは拒否されます。固定インダクタや固定タイル等で標準 15% が物理的に成り立たない場合は、`governance/budget.yaml` 内に凍結された `reserve_policy`（`min_reserve_permille`、必要に応じ `per_axis_min_reserve_permille`・`fixed_committed`、および必須の `rationale`）を明記し、HG1 決裁シート上で人間審査を受けてください。
 4. `verify/run_feasibility.py`、`verify/run_l1.py`、`verify/run_work.py` に、対象 PDK / EDA ツール（SKY130A、IHP SG13G2、GF180MCU 等）の事前成立性試算と実測パーサを接続する。初期状態の `run_l1.py`・`run_work.py` は **既定で Fail（fail-closed）** となっており、Builder が編集できる `design.json` の自己申告だけでは通過しません。
+   - *HG1 前の未実装チップでの検証*：`workspace/cells/<WorkID>/` を設計する前の段階でオラクルの疎通と「常に合格しないこと」を証明するには、`verify/fixtures/<WorkID>/good/`（必ず `Pass`）と `verify/fixtures/<WorkID>/bad/`（必ず `Fail`）に凍結フィクスチャを配置します。Pre-HG1 は正負両方の対照試験を確認しつつ未実装 Work を `unimplemented_works` に記録し、HG1 後の Atomic Gate は引き続き未実装 Work を厳格に不合格とします。
 5. 中間記録（`intent.json`・`ralplan.json`）は**チップ外**に置いたうえで Pre-HG1（`prism interview-check` → Pi `workflows/pre-hg1.js` に `{"intent_path": "/abs/path/outside-chip/intent.json"}` → `prism hg1-dossier`）を実行し、HG1 を署名承認（`trustful` 端末鍵または `Strict` YubiKey WebAuthn）する。
    - *旧テンプレートからの移行*：`prism.json` の `mode` を `"chip"`、`ci_sha` を 40 桁固定 SHA に直してから `prism sync --root .` を実行します。
 6. `workspace/cells/<WorkID>/` 内で並列 Work ウェーブ実行（Merkle Early Cutoff・外部 Trial Ledger 記録・Meso Level-1 余剰移譲の自動提案付き）を回す：
