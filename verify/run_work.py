@@ -1,19 +1,17 @@
 """Reference Work Atomic Gate Oracle (prism.work-measurement/v1).
 
+IMPORTANT (Fail-Closed Default):
 PRISM executes this script from the HG1-frozen commit inside a read-only scratch sandbox,
 mounting only the Builder's allowed write_scope (workspace/cells/<WorkID>/).
-Replace the placeholder checks with your PDK's ngspice / Yosys / Magic / KLayout / Netgen flow.
+By default, all electrical, functional, DRC, and LVS checks return `Fail` so a starter
+repository or Builder self-report in `design.json` can NEVER pass `ralplan-evidence` or
+an Atomic Gate. Replace these stubs with your PDK's real ngspice / Yosys / Magic / KLayout
+/ Netgen parsers before HG1 Freeze.
 """
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
-
-
-def _req_bool(design: dict, key: str, work_id: str) -> bool:
-    if key not in design or not isinstance(design[key], bool):
-        raise ValueError(f'{work_id}: missing or non-boolean required check field {key!r} (fail-closed)')
-    return design[key]
 
 
 def _req_int(design: dict, key: str, work_id: str) -> int:
@@ -25,7 +23,6 @@ def _req_int(design: dict, key: str, work_id: str) -> int:
 
 def main():
     work_id = os.environ['PRISM_WORK_ID']
-    contract = json.loads(Path('governance/contract.json').read_text(encoding='utf-8'))
     design_path = Path(f'workspace/cells/{work_id}/design.json')
     raw_bytes = design_path.read_bytes()
     design = json.loads(raw_bytes.decode('utf-8'))
@@ -33,19 +30,19 @@ def main():
         raise ValueError(f'{work_id}: design.json must be a JSON object')
     raw_sha = sha256(raw_bytes).hexdigest()
 
+    # Fail-closed starter: never trust self-reported booleans in Builder-editable design.json.
+    # Wire real EDA tool exit codes & parsed metrics here before requesting HG1 Freeze.
     if work_id == 'W_analog':
-        min_margin = int(contract['must']['W_analog']['min_margin_uv'])
         headroom_uv = _req_int(design, 'headroom_uv', work_id)
-        headroom_ok = headroom_uv >= min_margin
         payload = {
             'schema': 'prism.work-measurement/v1',
             'work': work_id,
             'recipe': 'chip-analog-l3/v1',
             'corners': ['tt', 'ss', 'ff'],
             'checks': {
-                'headroom': 'Pass' if headroom_ok else 'Fail',
-                'drc': 'Pass' if _req_bool(design, 'drc_clean', work_id) else 'Fail',
-                'lvs': 'Pass' if _req_bool(design, 'lvs_clean', work_id) else 'Fail',
+                'headroom': 'Fail',
+                'drc': 'Fail',
+                'lvs': 'Fail',
             },
             'metrics': {'headroom_uv': headroom_uv},
             'budget_usage': {
@@ -61,9 +58,9 @@ def main():
             'recipe': 'chip-digital-l3/v1',
             'corners': ['tt', 'ss', 'ff'],
             'checks': {
-                'functional': 'Pass' if _req_bool(design, 'functional_pass', work_id) else 'Fail',
-                'drc': 'Pass' if _req_bool(design, 'drc_clean', work_id) else 'Fail',
-                'lvs': 'Pass' if _req_bool(design, 'lvs_clean', work_id) else 'Fail',
+                'functional': 'Fail',
+                'drc': 'Fail',
+                'lvs': 'Fail',
             },
             'metrics': {'cell_count': _req_int(design, 'cell_count', work_id)},
             'budget_usage': {

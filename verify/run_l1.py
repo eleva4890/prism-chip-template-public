@@ -1,7 +1,10 @@
 """Reference L1 Walking Skeleton Oracle (prism.l1-measurement/v1).
 
-Replace the placeholder calculation below with your target PDK / EDA toolchain
-(e.g. ngspice, Yosys, Icarus Verilog) while keeping the JSON output contract unchanged.
+IMPORTANT (Fail-Closed Default):
+This starter oracle ALWAYS reports an `unconnected_eda_oracle` blocker until you replace it
+with your chip's real PDK / EDA L1 verification flow (e.g. ngspice, Yosys, Icarus Verilog).
+Self-reported fields inside Builder-editable `workspace/cells/*/design.json` must NEVER be
+trusted to pass an Atomic Gate or HG1 Walking Skeleton.
 """
 from hashlib import sha256
 import json
@@ -15,7 +18,9 @@ def main():
 
     min_margin = int(contract['must']['W_analog']['min_margin_uv'])
     margin_uv = int(analog['headroom_uv']) - min_margin
-    blockers = []
+    blockers = [
+        'unconnected_eda_oracle: replace verify/run_l1.py with your PDK/EDA L1 simulation flow before HG1 Freeze',
+    ]
     if margin_uv < 0:
         blockers.append('analog_headroom_below_must')
     if int(analog['area_um2']) > int(contract['must']['W_analog']['area_um2_max']):
