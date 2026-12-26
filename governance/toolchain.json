@@ -1,0 +1,18 @@
+{
+  "schema": "prism.toolchain/v1",
+  "pdk": {
+    "id": "REPLACE_WITH_TARGET_PDK",
+    "recipe": "REPLACE_WITH_PDK_RECIPE",
+    "revision": "REPLACE_WITH_40_HEX_PDK_COMMIT"
+  },
+  "tools": [
+    {"id": "ngspice", "version": ">=42"},
+    {"id": "magic", "version": ">=8.3.657"},
+    {"id": "klayout", "version": ">=0.29.11", "python_module": true},
+    {"id": "yosys", "version": ">=0.33"}
+  ],
+  "optional": [
+    {"id": "opensta", "version": "*", "needed_by": ["W_digital"]}
+  ],
+  "containers": []
+}

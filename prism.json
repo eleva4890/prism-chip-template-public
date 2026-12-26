@@ -1,5 +1,5 @@
 {
-  "ci_sha": "7bdd11485ea581601a14a98965d2b15bf9136a54",
+  "ci_sha": "9595719ac2e5af62f1b3949966f6a9bd8451b45c",
   "mode": "chip",
   "models": {
     "prism-architect": "google-ai-ultra/gemini-3.1-pro:high",
