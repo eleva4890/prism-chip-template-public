@@ -25,7 +25,7 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
    - `hard_must_vs_target_specs` (weight `25%`): Hard Spec disqualification limits vs optimization targets.
    - `pvt_mc_verification_scope` (weight `15%`): PVT corners, Monte Carlo sample size, Post-PEX scope.
    - `tradeoff_hierarchy` (weight `15%`): Non-negotiables vs acceptable compromises, What is frozen vs How is delegated.
-   - `resource_abort_policy` (weight `10%`): Max LLM USD & CPU-hour spend cap and automatic stop rules.
+   - `resource_abort_policy` (weight `10%`): Compute resource cap (CPU-hours, token/attempt caps, `billing_mode`) and automatic stop rules.
 2. Run turn-by-turn interview (with automatic external `interview_log.jsonl`) or the standalone deterministic gate:
    ```bash
    prism interview --init --intent ../.prism-pre-hg1/intent_spec.json --root . --project my-chip --pdk "GF180MCU gf180mcuD"

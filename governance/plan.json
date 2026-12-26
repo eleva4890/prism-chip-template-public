@@ -23,7 +23,8 @@
     }
   },
   "compute_budget": {
-    "hard_cap_usd_cents": 2000,
+    "billing_mode": "subscription",
+    "hard_cap_usd_cents": 0,
     "max_cpu_minutes": 180,
     "max_tokens": 5000000,
     "reserve_pct": 15,
