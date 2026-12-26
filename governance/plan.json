@@ -27,8 +27,8 @@
     "max_cpu_minutes": 180,
     "max_tokens": 5000000,
     "reserve_pct": 15,
-    "stop_pct": 100,
-    "warn_pct": 80
+    "stop_pct": 85,
+    "warn_pct": 70
   },
   "dag": {
     "integration_nodes": ["I_top"],
