@@ -1,6 +1,0 @@
-{
-  "name": "prism-rc",
-  "format": 4,
-  "pdk": null,
-  "libraries": { "analog": "libs/analog" }
-}

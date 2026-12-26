@@ -1,8 +1,5 @@
 {
   "area_um2": 14000,
   "cell_count": 320,
-  "drc_clean": true,
-  "functional_pass": true,
-  "idd_ua": 12,
-  "lvs_clean": true
+  "idd_ua": 12
 }
