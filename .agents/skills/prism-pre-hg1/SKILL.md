@@ -13,11 +13,11 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
 
 ---
 
-## Stage 1 (Optional): `prism-interview` (6-Dimension Specification Disambiguation)
+## Stage 1 (Required When Ambiguous; Explicit Human Skip Only): `prism-interview` (6-Dimension Specification Disambiguation)
 
-`prism-interview` is **optional** (you may skip it when specifications are already unambiguous and record `skip_interview: true`), whereas Stage 2 (`prism-ralplan`) is **mandatory** for HG1 approval and freeze.
+`prism-interview` is **required whenever any specification is ambiguous**. Omitting both `intent_path` and `skip_interview: true` stops fail-closed with `INTERVIEW_REQUIRED` (PRISM never auto-skips). Only when a human explicitly confirms there is zero specification ambiguity may you pass `skip_interview: true` (which still runs a 6-dimension governance essentials check and requires explicit human `--skip-interview` acknowledgment in the signed HG1 approval subject). Stage 2 (`prism-ralplan`) is always **mandatory** for HG1 approval and freeze.
 
-1. If running the interview, extract already-specified facts into an external `intent_spec.json` (`prism.intent-spec/v1`) covering the 6 Mixed-Signal IC dimensions (optionally recording `scored_by: {role, agent, independent}` so HG1 shows who scored clarity):
+1. Extract already-specified facts into an external `intent_spec.json` (`prism.intent-spec/v1`) covering the 6 Mixed-Signal IC dimensions (optionally recording `scored_by: {role, agent, independent}` so HG1 shows who scored clarity; never set `interview_skipped: true` inside an external `intent_spec.json` — skip is controlled solely by the explicit `--skip-interview` / `skip_interview: true` flag):
    - `process_shuttle_boundary` (weight `20%`): Target PDK, shuttle/tile dimensions, pad/MUX limits.
    - `power_clock_interface` (weight `15%`): Supply domains, voltage tolerances, clocks, Kelvin/digital pins.
    - `hard_must_vs_target_specs` (weight `25%`): Hard Spec disqualification limits vs optimization targets.
@@ -28,7 +28,7 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
    ```bash
    prism interview-check --intent ../.prism-pre-hg1/intent_spec.json --root . --json
    ```
-   Or if skipping the interview, verify the 4 mandatory planning fields (PDK, tile/area boundary, `must` specs, and compute `spend_cap`) in `governance/`:
+   Or only after explicit human confirmation that zero ambiguity remains, verify all 6 structured governance essentials (PDK, numeric floorplan/die boundary, numeric `must` specs, compute `spend_cap`, PVT/check conditions, and interface/trade-off policy):
    ```bash
    prism interview-check --skip-interview --root . --json
    ```
@@ -68,4 +68,4 @@ Follow this exact single-entry sequence so committed files, deterministic eviden
    prism hg1-dossier --root . --intent ../.prism-pre-hg1/intent_spec.json --ralplan ../.prism-pre-hg1/ralplan.json --output ../.prism-pre-hg1/hg1_dossier --json
    ```
    (`--skip-interview` replaces `--intent` when Stage 1 was omitted; `hg1_manifest.json` and `HG1_REVIEW.md` explicitly record whether interview was skipped and who scored clarity.)
-2. Present `hg1_review.html` / `HG1_REVIEW.md` to the human Design Authority and execute sovereign HG1 Freeze approval (`Strict` YubiKey WebAuthn or `trustful` device key), which cryptographically verifies and binds both `ralplan.json` (`CONSENSUS_APPROVED`) and `hg1_manifest.json` SHA-256 before unlocking Post-HG1 Builder exploration.
+2. Present `hg1_review.html` / `HG1_REVIEW.md` to the human Design Authority and execute sovereign HG1 Freeze approval (`Strict` YubiKey WebAuthn or `trustful` device key), which cryptographically verifies and binds both `ralplan.json` (`CONSENSUS_APPROVED`) and `hg1_manifest.json` SHA-256 (plus explicit `--skip-interview` human acknowledgment when Stage 1 was skipped) before unlocking Post-HG1 Builder exploration.
