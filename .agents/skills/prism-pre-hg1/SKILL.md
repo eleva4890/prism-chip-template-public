@@ -1,6 +1,6 @@
 ---
 name: prism-pre-hg1
-description: Run PRISM Pre-HG1 Mixed-Signal IC specification interview (`prism-interview`), adversarial consensus planning with embedded Feasibility Study and Walking Skeleton (`prism-ralplan`), and PDR Exploration Authorization Dossier generation (`prism hg1-dossier`).
+description: Run PRISM Pre-HG1 Mixed-Signal IC specification interview (`prism-interview`), independent review with embedded Feasibility Study and Walking Skeleton (`prism-ralplan`), and PDR Exploration Authorization Dossier generation (`prism hg1-dossier`).
 ---
 
 # PRISM Pre-HG1 Workflow (`prism-interview` → `prism-ralplan` → `[HG1] PDR Sign-off`)
@@ -37,16 +37,17 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
    prism interview-check --skip-interview --root . --json
    ```
 3. **Zero-Friction Rule**:
-   - If `ready_for_ralplan == true`, ask **zero** redundant questions and proceed immediately to Stage 2.
+   - If `ready_for_ralplan == true`, proceed to Stage 2 preparation within the authorized scope. Interview readiness does not establish evidence readiness or authorize design edits.
    - If `ready_for_ralplan == false`, ask **only** the single highest-weight `next_question` (or fill only the reported `missing_essentials`), update, and re-run.
 
 ---
 
 ## Stage 2 (Mandatory): Unified Pre-HG1 Preparation & `prism-ralplan` (`workflows/pre-hg1.js`)
 
-Follow this exact single-entry sequence so committed files, deterministic evidence, and Pi consensus stay aligned:
+Follow this exact single-entry sequence so committed files, deterministic evidence, and Pi review stay aligned:
 
 1. **Author & Commit Initial `governance/` and `verify/`**:
+   - The host coordinates preparation. The Architect maps each hard requirement and optimization target to a contract, analytical bound or planned check. Keep unknowns explicit and refer changes in requirements to the human. Replace the reference feasibility example and connect real L1 and Work measurements before relying on their results.
    - Define `governance/{dag.yaml, contract.json, budget.yaml, floorplan.yaml, plan.json}` and `verify/{run_feasibility.py, run_l1.py, run_work.py}`.
    - *Physical reserve (`reserve_policy`)*: Default minimum reserve is **`>= 15%`** on every axis. For fixed shuttle tiles or committed structures (e.g., fixed inductors/macros), declare a frozen `reserve_policy` (`min_reserve_permille`, optional `per_axis_min_reserve_permille`, named `fixed_committed: {<axis>: {amount, target}}`, and mandatory `rationale`) inside `governance/budget.yaml`.
    - *Pre-design controls*: Commit `verify/fixtures/<WorkID>/{good,bad}/` (whole-Work) or per-check `verify/fixtures/<WorkID>/checks/<check_id>/{good,bad}/` so unimplemented Works prove oracle discrimination before HG1 without needing a finished layout.
@@ -55,7 +56,7 @@ Follow this exact single-entry sequence so committed files, deterministic eviden
    - Launch `workflows/pre-hg1.js` with `{"intent_path": "/abs/path/outside-chip/intent_spec.json"}` (or `{"skip_interview": true}` when skipping Stage 1).
    - `workflows/pre-hg1.js` first runs deterministic `compile-graph` + `ralplan-evidence` (Feasibility Study, Walking Skeleton, fixture controls, and 1-byte `verify/` tamper lock) at zero LLM cost.
    - If it stops at `MECHANICAL_BLOCKED` or `ESCALATED_INFEASIBLE`, inspect the structured `blocked_reasons` (printed in Pi and at the top of `/prism-dashboard`), fix `governance/` or `verify/` (returning to the Planner/human as indicated by `owner`), commit, and re-run `workflows/pre-hg1.js`.
-   - Once `EVIDENCE_READY`, `workflows/pre-hg1.js` runs **Planner Blueprint** ($\ge 2$ options, executable Pre-Mortem `mitigation_ref`, `plot_plan`, `planned_coverage`) → **Challenger** → **Cross-Vendor Critic** (`1..5` iterations, strict CLI schemas via `prism schema`) → `prism ralplan-check` (`CONSENSUS_APPROVED`).
+   - After EVIDENCE_READY run Planner → Challenger → optional Oracle Auditor → Critic, including after REVISE. Pre-Mortem is optional. Bind any supplied mitigation to a real test. Use at most one partial revision. Surface the original record and any incomplete review if interrupted.
 3. **Standalone Gate Verification (Optional Check)**:
    ```bash
    prism ralplan-check --root . --intent ../.prism-pre-hg1/intent_spec.json --ralplan ../.prism-pre-hg1/ralplan.json --json
@@ -72,4 +73,4 @@ Follow this exact single-entry sequence so committed files, deterministic eviden
    prism hg1-dossier --root . --intent ../.prism-pre-hg1/intent_spec.json --ralplan ../.prism-pre-hg1/ralplan.json --output ../.prism-pre-hg1/hg1_dossier --json
    ```
    (`--skip-interview` replaces `--intent` when Stage 1 was omitted; `hg1_manifest.json` and `HG1_REVIEW.md` explicitly record whether interview was skipped and who scored clarity.)
-2. Present `hg1_review.html` / `HG1_REVIEW.md` to the human Design Authority and execute sovereign HG1 Freeze approval (`Strict` YubiKey WebAuthn or `trustful` device key), which cryptographically verifies and binds both `ralplan.json` (`CONSENSUS_APPROVED`) and `hg1_manifest.json` SHA-256 (plus explicit `--skip-interview` human acknowledgment when Stage 1 was skipped) before unlocking Post-HG1 Builder exploration.
+2. `prism.ralplan/v2` records completed audits. `REVIEW_COMPLETE` allows human review only when `ralplan-check` also passes. REVISE, REJECT and serious Oracle findings remain visible to the owner. Read every round in `HG1_REVIEW.md`, including interrupted reviews and unresolved objections. For chat approval with a nonzero `review_dissent_count`, obtain explicit human acceptance of the entire list and supply `--accept-review-dissent <review_dissent_sha256>` with the confirmed subject. Never infer acceptance. A human decision cannot waive a failed check or a required HG2 test. Re-run deliberation to migrate a v1 record. Strict and interactive trustful approvals use an explicit acceptance action. Retain any required interview skip acknowledgement.
