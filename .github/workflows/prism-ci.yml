@@ -5,9 +5,9 @@ permissions:
   contents: read
 jobs:
   prism-chip-gate:
-    uses: eleva4890/prism-ic/.github/workflows/prism-chip-gate.yml@d6195c1c2199ce066b4dcbbd88c9dc8802fa2770
+    uses: eleva4890/prism-ic/.github/workflows/prism-chip-gate.yml@0814a82ad3ae874eac14734e51d2960bf8fb3440
     with:
       engine_repository: eleva4890/prism-ic
-      engine_ref: d6195c1c2199ce066b4dcbbd88c9dc8802fa2770
+      engine_ref: 0814a82ad3ae874eac14734e51d2960bf8fb3440
     secrets:
       PRISM_ENGINE_TOKEN: ${{ secrets.PRISM_ENGINE_TOKEN }}
