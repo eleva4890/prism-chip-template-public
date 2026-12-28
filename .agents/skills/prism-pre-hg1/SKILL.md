@@ -37,7 +37,7 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
    prism interview-check --skip-interview --root . --json
    ```
 3. **Zero-Friction Rule**:
-   - If `ready_for_ralplan == true`, proceed to Stage 2 preparation within the authorized scope. Interview readiness does not establish evidence readiness or authorize design edits.
+   - If `ready_for_ralplan == true`, follow `next_step.id=prepare_evidence` and check Stage 2 preparation, including on resume and after explicit skip. Interview readiness does not establish evidence readiness or authorize design edits.
    - If `ready_for_ralplan == false`, ask **only** the single highest-weight `next_question` (or fill only the reported `missing_essentials`), update, and re-run.
 
 ---
@@ -46,6 +46,14 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
 
 Follow this exact single-entry sequence so committed files, deterministic evidence, and Pi review stay aligned:
 
+First inspect existing inputs and available evidence. Report missing work even if you cannot edit. The host coordinates it with the Architect. An `owner: ai` label alone does not start a task. Use measured counts only when available for the current inputs. Mark missing or stale measurements as unknown.
+
+Example handoff (illustrative only, no required format):
+
+> Interview complete. Contracts partially prepared. Measurements disconnected. No good/bad controls yet.
+> Verification coverage from the current report is 1/3 hard requirements and 0/2 targets.
+> The host coordinates the next step. The Architect maps the remaining requirements and prepares the missing checks and controls within the authorized scope.
+
 1. **Author & Commit Initial `governance/` and `verify/`**:
    - The host coordinates preparation. The Architect maps each hard requirement and optimization target to a contract, analytical bound or planned check. Keep unknowns explicit and refer changes in requirements to the human. Replace the reference feasibility example and connect real L1 and Work measurements before relying on their results.
    - Define `governance/{dag.yaml, contract.json, budget.yaml, floorplan.yaml, plan.json}` and `verify/{run_feasibility.py, run_l1.py, run_work.py}`.
@@ -53,6 +61,7 @@ Follow this exact single-entry sequence so committed files, deterministic eviden
    - *Pre-design controls*: Commit `verify/fixtures/<WorkID>/{good,bad}/` (whole-Work) or per-check `verify/fixtures/<WorkID>/checks/<check_id>/{good,bad}/` so unimplemented Works prove oracle discrimination before HG1 without needing a finished layout.
    - Statically check the DAG (`prism compile-graph --root . --json`) and commit your candidate (`git commit`).
 2. **Run `workflows/pre-hg1.js` in Pi (or `prism ralplan-evidence` locally)**:
+   - With a saved interview, use `prism ralplan-evidence --root . --intent /absolute/path/outside-chip/intent.json --json`. Review `spec_coverage` separately from mechanical status. Check for `EVIDENCE_READY` before independent deliberation.
    - Launch `workflows/pre-hg1.js` with `{"intent_path": "/abs/path/outside-chip/intent_spec.json"}` (or `{"skip_interview": true}` when skipping Stage 1).
    - `workflows/pre-hg1.js` first runs deterministic `compile-graph` + `ralplan-evidence` (Feasibility Study, Walking Skeleton, fixture controls, and 1-byte `verify/` tamper lock) at zero LLM cost.
    - If it stops at `MECHANICAL_BLOCKED` or `ESCALATED_INFEASIBLE`, inspect the structured `blocked_reasons` (printed in Pi and at the top of `/prism-dashboard`), fix `governance/` or `verify/` (returning to the Planner/human as indicated by `owner`), commit, and re-run `workflows/pre-hg1.js`.

@@ -1,6 +1,6 @@
 # Chip-Specific Agent Instructions
 
-- After interview completion or an explicit skip, follow [Pre-HG1 preparation](.agents/skills/prism-pre-hg1/SKILL.md). Prepare chip-specific contracts, measurements and controls within the authorized scope before deliberation.
+- After a completed or resumed Interview or a confirmed skip, follow [Pre-HG1 preparation](.agents/skills/prism-pre-hg1/SKILL.md). The host checks the existing evidence and reports gaps and owners. Coordinate any missing contracts, measurements and controls with the Architect within the authorized scope.
 - Put your target PDK, shuttle constraints, and circuit architecture notes here.
 - Builders may only modify files inside their declared `write_scope` under `workspace/cells/<WorkID>/`.
 - Never edit `governance/` or `verify/` during Work exploration; request an ECO to HG1 if contracts or oracles must change.
