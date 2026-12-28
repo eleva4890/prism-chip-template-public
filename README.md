@@ -11,7 +11,7 @@ A chip-agnostic starter template for developing any Mixed-Signal IC under the [P
 - `verify/` — Chip-specific verification oracles (`run_feasibility.py`, `run_l1.py`, `run_work.py`, testbenches). Frozen at HG1 and executed read-only (`0o400`/`0o500`) by PRISM.
 - `.agents/skills/prism-pre-hg1/SKILL.md` — Turnkey Pre-HG1 workflow skill (`prism-interview` → `prism-ralplan` with embedded Feasibility Study & Walking Skeleton → `[HG1]` PDR Exploration Authorization sheet).
 - `workspace/cells/<WorkID>/` — Design Under Test (DUT); the **only** `write_scope` writable by Builder agents after HG1 Freeze.
-- `.github/workflows/prism-ci.yml` — Reusable GitHub Actions caller invoking `eleva4890/prism-ic/.github/workflows/prism-chip-gate.yml` on every pull request.
+- `.github/workflows/prism-ci.yml` — Calls the pinned PRISM workflow on every pull request. Only the official [distribution repository](https://github.com/eleva4890/prism-chip-template-public) runs **Template integrity**. It checks generated files and rejects changes to `governance/`, `verify/` or `workspace/`. It issues no chip verdict. Derived repositories run the Pre-HG1 L1 or Post-HG1 Work DAG checks, including when the PDK or EDA setup is incomplete.
 
 ## Quick Start
 

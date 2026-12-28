@@ -11,7 +11,7 @@ PRISM 本体（[prism-ic](https://github.com/eleva4890/prism-ic)）のコード�
 - `verify/` — チップ固有の検証オラクル（`run_feasibility.py`, `run_l1.py`, `run_work.py`、テストベンチ）。HG1 凍結コミットから PRISM が読出専用（`0o400`/`0o500`）で隔離実行します。
 - `.agents/skills/prism-pre-hg1/SKILL.md` — エージェント用 Pre-HG1 標準ワークフロースキル（`prism-interview` 6 次元仕様明確化 → Feasibility Study と Walking Skeleton を内包した `prism-ralplan` 審議 → `[HG1]` PDR 着工決裁シート生成）。
 - `workspace/cells/<WorkID>/` — 設計対象（DUT）。HG1 凍結後に Builder エージェントが書き込みを許される唯一の `write_scope` です。
-- `.github/workflows/prism-ci.yml` — PR ごとに `eleva4890/prism-ic/.github/workflows/prism-chip-gate.yml` を呼び出して L1 または並列 Work DAG を独立検証する Reusable CI 設定。
+- `.github/workflows/prism-ci.yml` — PR ごとに SHA 固定の PRISM ワークフローを呼び出します。[公式配布元](https://github.com/eleva4890/prism-chip-template-public)だけが **Template integrity** で生成物の整合性を確認し、`governance/`・`verify/`・`workspace/` の変更を拒否します。配布検査ではチップの合否を判定しません。派生リポジトリでは PDK・EDA が未設定でも、従来どおり Pre-HG1 L1 または Post-HG1 Work DAG の検査を行います。
 
 ## クイックスタート
 
