@@ -37,3 +37,13 @@ PRISM 本体（[prism-ic](https://github.com/eleva4890/prism-ic)）のコード�
 ## RALPLAN v2
 
 `prism.ralplan/v2` の `REVIEW_COMPLETE` は監査の実施完了を示します。`ralplan-check` が合格したら、REVISE・REJECT・Oracleの重大指摘を含め、全巡の記録を `HG1_REVIEW.md` で所有者に提示してください。`review_dissent_count` が正の場合、チャット承認には本人の明示的な一括受容と、対象に一致する `--accept-review-dissent <review_dissent_sha256>` が必要です。必須検査とHG2の合否条件は免除されません。v1記録を移行するには再審議してください。
+
+## 新しい案件で設計契約を準備する
+
+設計契約に対応した Engine で新しく HG1 を凍結するときは、面接・診断の後で `governance/plan.json` に必須要求と Corner ごとの検査、方式（`deterministic` または固定シードの `mc`）、校正入力を記載します。Epoch 1 の上限内に `compute_budget.hg2_cpu_minutes` を確保します。鍵と会計台帳はチップ外に保管します。Work 開始前に管理者が保護ブランチ `prism/verification/epoch-1` に署名済みの検証器を配布し、ローカルと CI を同期します。変更時は進行中の Work PR の再検査が終わるまでマージを止めます。本体の同じ版にある `docs/rev51-design-contract.ja.md` と `packages/prism-cli/tests/test_rev51_contract.py` の `make_plan` を参照してください。既存の凍結案件は固定版で継続します。
+
+## チップ側の準備
+
+PDK・EDA は管理者が選び、`governance/toolchain.json` と同じ環境を一時ランナーに用意します。CI の管理設定に `PRISM_CI_SHA`、`PRISM_EDA_RUNNER`、`PRISM_CI_TIMEOUT_MINUTES` を登録します。凍結前で配布ブランチが存在しない間だけ `PRISM_FROZEN=false` を指定できます。凍結時に解除し、`prism/verification/epoch-1` の更新を管理者に限定します。
+
+計算予算の例は合計180 CPU分、うちHG2用27分です。Interview後に要求IDと検査を対応付け、設計契約を準備します。雛形の成立性レポートには実測値がありません。実回路固有の検査に置き換えてください。

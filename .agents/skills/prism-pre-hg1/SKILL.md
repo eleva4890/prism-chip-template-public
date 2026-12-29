@@ -25,7 +25,7 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
    - `hard_must_vs_target_specs` (weight `25%`): Hard Spec disqualification limits vs optimization targets.
    - `pvt_mc_verification_scope` (weight `15%`): PVT corners, Monte Carlo sample size, Post-PEX scope.
    - `tradeoff_hierarchy` (weight `15%`): Non-negotiables vs acceptable compromises, What is frozen vs How is delegated.
-   - `resource_abort_policy` (weight `10%`): Compute resource cap (CPU-hours, token/attempt caps, `billing_mode`) and automatic stop rules.
+   - `resource_abort_policy` (weight `10%`): Compute resource cap (CPU minutes, HG2 reserve, attempts) and automatic stop rules.
 2. Run turn-by-turn interview (with automatic external `interview_log.jsonl`) or the standalone deterministic gate:
    ```bash
    prism interview --init --intent ../.prism-pre-hg1/intent_spec.json --root . --project my-chip --pdk "GF180MCU gf180mcuD"
@@ -103,3 +103,9 @@ Where authorized, use a read-only subagent with no authoring history. Respect ex
 The host selects edits by their effect on decisions. Check verdicts, actions, limits, units, test conditions, executed/valid/passing counts, IDs and totals for dissent, assumptions and waivers, candidate, epoch, signed inputs, manifest and Evidence Graph against the originals. Reread for scope, verification state, responsibility and permission. Retain the last faithful version if an edit changes meaning. Render again and check with a fresh reader. Stop when consequential misreadings are resolved and counterevidence and source records can be found. Mark missing evidence explicitly. Avoid further rounds for taste alone. This exercise never gates approval or starts inference from the CLI.
 
 When changing the format, compare matched but different examples in alternating order. Cover passes, violations, incomplete runs, stale or unmatched evidence, waivers and incomparable conditions. Separate human and AI results. Record misses before and after questions, false alarms, decision quality, time to decide, time to identify the correct source, rounds, calls, editing time and measured costs. Opening an appendix alone does not identify a source. Leave unmeasured costs unknown. Faster decisions alone do not establish improvement.
+
+## From Interview to first measurements
+
+Keep the owner's original answers separate from the Architect's proposed interpretation. Record exclusions and identify any open decisions. Interview completion only establishes intent. Check each hard ID against every required check in `governance/plan.json` under `design_contract.requirements`. Include operating boundaries, planned conditions, justified exclusions, tolerances, allowed idealizations and any obligations deferred to the final candidate. A registered check is not a measurement.
+
+Replace the template feasibility recipe with chip evidence. Prepare a functional model, verify the actual EDA and PDK path, exercise controls and use metered Pre-HG1 diagnostics before review. Reconfirm CPU minutes and attempts with the owner when migrating an unfrozen plan. Preserve any separate limits on external transmission. Leave frozen projects on their original engine.
