@@ -48,6 +48,8 @@ When using the design-contract engine, complete `governance/plan.json` before a 
 
 ## Chip preparation
 
+Check Work and integration controls and `signoff_plot_plan` axes and conditions with `hg1-precheck`. Freeze required plots and obligations before signing. In `prism_review.json` hash the full obligation including its `contract:` ID. Example final artifacts are `final_gds.gds` and `extracted_netlist.spice`. See `docs/rev51-design-contract.md` in the pinned engine. Pin updates that change the target commit require fresh deliberation.
+
 The administrator provisions the PDK and EDA declared in `governance/toolchain.json` on a disposable runner. Protect the calling workflow and set `PRISM_CI_SHA`, `PRISM_EDA_RUNNER` and `PRISM_CI_TIMEOUT_MINUTES`. Use `PRISM_FROZEN=false` only before freeze while the verification branch is absent. Remove the override at freeze and restrict updates to `prism/verification/epoch-1` to administrators.
 
 After Interview, link each requirement ID to its checks in the design contract. Replace the unmeasured feasibility template with chip-specific evidence.

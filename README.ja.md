@@ -48,6 +48,8 @@ PRISM 本体（[prism-ic](https://github.com/eleva4890/prism-ic)）のコード�
 
 ## チップ側の準備
 
+`hg1-precheck` でWork・統合対照と `signoff_plot_plan` の軸・条件を確認します。必要な図と検証義務は署名前に契約へ反映してください。`prism_review.json` では `contract:` 付きの義務IDを含む全項目を照合します。正式成果物名の例は `final_gds.gds` と `extracted_netlist.spice` です。出力例は固定Engineの `docs/rev51-design-contract.ja.md` を参照してください。配布ピン更新でコミットが変わると再審議が必要です。
+
 PDK・EDA は管理者が選び、`governance/toolchain.json` と同じ環境を一時ランナーに用意します。CI の管理設定に `PRISM_CI_SHA`、`PRISM_EDA_RUNNER`、`PRISM_CI_TIMEOUT_MINUTES` を登録します。凍結前で配布ブランチが存在しない間だけ `PRISM_FROZEN=false` を指定できます。凍結時に解除し、`prism/verification/epoch-1` の更新を管理者に限定します。
 
 Interview後に要求IDと検査を対応付け、設計契約を準備します。雛形の成立性レポートには実測値がありません。実回路固有の検査に置き換えてください。
