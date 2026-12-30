@@ -13,6 +13,16 @@ PRISM 本体（[prism-ic](https://github.com/eleva4890/prism-ic)）のコード�
 - `workspace/cells/<WorkID>/` — 設計対象（DUT）。HG1 凍結後に Builder エージェントが書き込みを許される唯一の `write_scope` です。
 - `.github/workflows/prism-ci.yml` — PR ごとに SHA 固定の PRISM ワークフローを呼び出します。[公式配布元](https://github.com/eleva4890/prism-chip-template-public)だけが **Template integrity** で生成物の整合性を確認し、`governance/`・`verify/`・`workspace/` の変更を拒否します。配布検査ではチップの合否を判定しません。派生リポジトリでは PDK・EDA が未設定でも、従来どおり Pre-HG1 L1 または Post-HG1 Work DAG の検査を行います。
 
+## Rev.5.3.3 の保証範囲
+
+**HG2 の再測定では、最終 GDS・抽出ネットリスト・通常の測定原本をバイト単位で照合します。** 同じ数値でも原本の時刻だけが変われば不一致です。数値許容差の対象は凍結した測定量に限ります。
+
+### Rev.5.3.2 で確認した範囲
+
+隔離した WSL 環境で新規導入と旧版からの更新を確認しました。同期の前後で `governance/`、`verify/`、`workspace/` の内容は変わらず、Pi は一時承認でオフライン起動しました。永続的な信頼設定は変更していないため、単独の `doctor --strict` では `project_trust` だけが未通過です。
+
+テンプレートの CI は配布設定を確認します。派生チップの実測には、案件で固定した EDA と PDK を備えた Runner が必要です。合成 DAC4 では、既定の Runner は測定前に停止しました。ローカルの対照試験 6 件は合格しましたが、同じ GDS から再抽出した PEX 原本は一致せず、正式な HG2 審査には進んでいません。
+
 ## クイックスタート
 
 > **外部サービスの利用**　外部送信には事前の許可が必要です。PRISM は料金・トークン数・CPU 時間の上限を管理しません。各サービスの利用上限を確認し、使用量を監視してください。

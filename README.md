@@ -13,6 +13,16 @@ A chip-agnostic starter template for developing any Mixed-Signal IC under the [P
 - `workspace/cells/<WorkID>/` — Design Under Test (DUT); the **only** `write_scope` writable by Builder agents after HG1 Freeze.
 - `.github/workflows/prism-ci.yml` — Calls the pinned PRISM workflow on every pull request. Only the official [distribution repository](https://github.com/eleva4890/prism-chip-template-public) runs **Template integrity**. It checks generated files and rejects changes to `governance/`, `verify/` or `workspace/`. It issues no chip verdict. Derived repositories run the Pre-HG1 L1 or Post-HG1 Work DAG checks, including when the PDK or EDA setup is incomplete.
 
+## Rev.5.3.3 assurance scope
+
+**HG2 remeasurement requires byte-identical final GDS, extracted netlist and ordinary source files.** Even a timestamp change in these files breaks the match. Numeric tolerances apply only to the measurements specified at freeze.
+
+### Checks performed on Rev.5.3.2
+
+Fresh installation and upgrade were tested in isolated WSL environments. Sync preserved the contents of `governance/`, `verify/` and `workspace/`. Pi started offline with one-time approval. Persistent trust settings were unchanged, so only `project_trust` failed in standalone `doctor --strict`.
+
+Template CI checks distribution settings. Measurements on a derived chip require a runner with the project's pinned EDA tools and PDK. The default runner stopped before measuring the synthetic DAC4. Six local controls passed, but fresh extractions from the same GDS produced different PEX files. The project has not entered formal HG2 review.
+
 ## Quick Start
 
 > **External services.** Get permission before sending data externally. PRISM does not enforce spending, token or CPU time limits. Check provider limits and monitor usage.
