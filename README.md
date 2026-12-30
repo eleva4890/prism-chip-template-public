@@ -40,10 +40,14 @@ A chip-agnostic starter template for developing any Mixed-Signal IC under the [P
 
 ## Preparing a new Epoch 1 design contract
 
-When using the design-contract engine, complete `governance/plan.json` before a new HG1 freeze. Keep initial diagnosis and Interview available while preparing it. Map each required ID and corner to measurements, specify `mode` (`deterministic` or fixed-seed `mc`), include calibration inputs, and reserve `compute_budget.hg2_cpu_minutes` within the Epoch limit. Keep keys and accounting outside the chip. Before starting Work, the administrator must publish the signed generation to the protected `prism/verification/epoch-1` branch and synchronize local and CI copies. Pause merging through each change and recheck open Work PRs. Follow `docs/rev51-design-contract.ja.md` and the synthetic `make_plan` example in `packages/prism-cli/tests/test_rev51_contract.py` in the matching engine. Keep existing freezes pinned.
+When using the design-contract engine, complete `governance/plan.json` before a new HG1 freeze. Keep initial diagnosis and Interview available while preparing it. Map each required ID and corner to measurements, specify `mode` (`deterministic` or fixed-seed `mc`), include calibration inputs and record attempt limits. Keep keys and accounting outside the chip. Before starting Work, the administrator must publish the signed generation to the protected `prism/verification/epoch-1` branch and synchronize local and CI copies. Pause merging through each change and recheck open Work PRs. Follow `docs/rev51-design-contract.ja.md` and the synthetic `make_plan` example in `packages/prism-cli/tests/test_rev51_contract.py` in the matching engine. Keep existing freezes pinned.
 
 ## Chip preparation
 
 The administrator provisions the PDK and EDA declared in `governance/toolchain.json` on a disposable runner. Protect the calling workflow and set `PRISM_CI_SHA`, `PRISM_EDA_RUNNER` and `PRISM_CI_TIMEOUT_MINUTES`. Use `PRISM_FROZEN=false` only before freeze while the verification branch is absent. Remove the override at freeze and restrict updates to `prism/verification/epoch-1` to administrators.
 
-The example allocates 180 CPU minutes including 27 for HG2. After Interview, link each requirement ID to its checks in the design contract. Replace the unmeasured feasibility template with chip-specific evidence.
+After Interview, link each requirement ID to its checks in the design contract. Replace the unmeasured feasibility template with chip-specific evidence.
+
+HG1 makes risks and verification responsibilities visible. Mechanical prerequisites must pass. Record dissent for the approver, including serious objections and unresolved assumptions requiring explicit acceptance. Do not wait for unanimity or an empty issue list.
+
+LVS and PEX in required_checks need small controls before HG1, even for later obligations. Verify final GDS and extracted product performance at HG2.

@@ -17,7 +17,7 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
 
 `prism-interview` is **required whenever any specification is ambiguous**. Omitting both `intent_path` and `skip_interview: true` stops fail-closed with `INTERVIEW_REQUIRED` (PRISM never auto-skips). Only when a human explicitly confirms there is zero specification ambiguity may you pass `skip_interview: true` (which still runs a 6-dimension governance essentials check and requires explicit human `--skip-interview` acknowledgment in the signed HG1 approval subject). Stage 2 (`prism-ralplan`) is always **mandatory** for HG1 approval and freeze.
 
-1. Extract already-specified facts into an external `intent_spec.json` (`prism.intent-spec/v1`) covering the 6 Mixed-Signal IC dimensions (or initialize and step through turns with `prism interview`):
+1. Extract already-specified facts into an external `intent_spec.json` (`prism.intent-spec/v3`) covering the 6 Mixed-Signal IC dimensions (or initialize and step through turns with `prism interview`):
    - **PDK token rule**: `intent_spec.process_pdk` may include shuttle context (e.g., `"GF180MCU gf180mcuD / wafer.space Run 3"`), and **must contain the exact `pdk.id` token** declared in `governance/toolchain.json` (e.g., `gf180mcuD`, `sky130A`, `ihp-sg13g2`).
    - **No unanswered bypass**: Any non-empty `open_questions` automatically clamps that dimension below passing clarity and blocks `ready_for_ralplan`. Always record `decision_provenance` (`human` / `ai_recommended` / `delegated`) for delegated ("omakase") choices so HG1 Dossier distinguishes human vs AI-recommended decisions. Never set `interview_skipped: true` inside an external `intent_spec.json` — skip is controlled solely by the explicit `--skip-interview` / `skip_interview: true` flag.
    - `process_shuttle_boundary` (weight `20%`): Target PDK, shuttle/tile dimensions, pad/MUX limits.
@@ -25,14 +25,14 @@ Never jump straight into circuit coding or request HG1 sign-off on prose alone. 
    - `hard_must_vs_target_specs` (weight `25%`): Hard Spec disqualification limits vs optimization targets.
    - `pvt_mc_verification_scope` (weight `15%`): PVT corners, Monte Carlo sample size, Post-PEX scope.
    - `tradeoff_hierarchy` (weight `15%`): Non-negotiables vs acceptable compromises, What is frozen vs How is delegated.
-   - `resource_abort_policy` (weight `10%`): Compute resource cap (CPU minutes, HG2 reserve, attempts) and automatic stop rules.
+   - `resource_abort_policy` (weight `10%`): Per-Work attempt limits and automatic stop rules.
 2. Run turn-by-turn interview (with automatic external `interview_log.jsonl`) or the standalone deterministic gate:
    ```bash
    prism interview --init --intent ../.prism-pre-hg1/intent_spec.json --root . --project my-chip --pdk "GF180MCU gf180mcuD"
    prism interview --intent ../.prism-pre-hg1/intent_spec.json --root . --answer "..." --decision-source human
    prism interview-check --intent ../.prism-pre-hg1/intent_spec.json --root .
    ```
-   Or only after explicit human confirmation that zero ambiguity remains, verify all 6 structured governance essentials (PDK, numeric floorplan/die boundary, numeric `must` specs, compute `spend_cap`, PVT/check conditions, and interface/trade-off policy):
+   Or only after explicit human confirmation that zero ambiguity remains, verify all 5 structured governance essentials (PDK, numeric floorplan/die boundary, numeric `must` specs, PVT/check conditions, and interface/trade-off policy). Check Work attempt limits and stopping conditions separately in the plan.
    ```bash
    prism interview-check --skip-interview --root . --json
    ```
@@ -108,4 +108,8 @@ When changing the format, compare matched but different examples in alternating 
 
 Keep the owner's original answers separate from the Architect's proposed interpretation. Record exclusions and identify any open decisions. Interview completion only establishes intent. Check each hard ID against every required check in `governance/plan.json` under `design_contract.requirements`. Include operating boundaries, planned conditions, justified exclusions, tolerances, allowed idealizations and any obligations deferred to the final candidate. A registered check is not a measurement.
 
-Replace the template feasibility recipe with chip evidence. Prepare a functional model, verify the actual EDA and PDK path, exercise controls and use metered Pre-HG1 diagnostics before review. Reconfirm CPU minutes and attempts with the owner when migrating an unfrozen plan. Preserve any separate limits on external transmission. Leave frozen projects on their original engine.
+Replace the template feasibility recipe with chip evidence. Prepare a functional model, verify the actual EDA and PDK path, exercise controls and use diagnostic controls before review. Reconfirm attempts and abort conditions with the owner when migrating an unfrozen plan. Preserve any separate limits on external transmission. Leave frozen projects on their original engine.
+
+HG1 records risk and verification responsibility. Keep dissent visible and distinguish mechanical prerequisites from risks for human acceptance. Run prism hg1-precheck before deliberation. Every registered Work check needs controls, including those used by later verification obligations.
+
+Open the generated HTML and Markdown and follow links to the primary records. Add optional --review-notes and --visuals-dir where needed. Within existing permissions, let a fresh reader read freely, then check understanding, examine counterevidence and finally propose edits. Preserve each response separately. Fix decision-relevant misreadings and have a new reader recheck the result. Preserve numerical limits, scope, dissent, evidence and approval authority. No automatic model call or new approval step.

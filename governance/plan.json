@@ -44,13 +44,6 @@
       "testbench": "verify/run_work.py"
     }
   },
-  "compute_budget": {
-    "hg2_cpu_minutes": 27,
-    "max_cpu_minutes": 180,
-    "reserve_pct": 15,
-    "stop_pct": 85,
-    "warn_pct": 70
-  },
   "dag": {
     "integration_nodes": [
       "I_top"
